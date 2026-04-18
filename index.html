@@ -10,8 +10,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 :root{
   --bg:#ffffff;--bg2:#f5f4f0;--bg3:#eeecea;--text:#1a1a18;--text2:#5f5e5a;--text3:#888780;
   --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
-  --s1bg:#EAF3DE;--s1t:#3B6D11;--s2bg:#E6F1FB;--s2t:#185FA5;
-  --s3bg:#FAEEDA;--s3t:#854F0B;--s4bg:#E1F5EE;--s4t:#0F6E56;--s5bg:#EEEDFE;--s5t:#534AB7;
+  --s3bg:#FAEEDA;--s3t:#854F0B;
+  --s4bg:#E1F5EE;--s4t:#0F6E56;
+  --s5bg:#EEEDFE;--s5t:#534AB7;
+  --s6bg:#E6F1FB;--s6t:#185FA5;
   --radius:8px;--radius-lg:12px
 }
 @media(prefers-color-scheme:dark){
@@ -19,94 +21,87 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   :root{
     --bg:#2a2a28;--bg2:#1e1e1c;--bg3:#242422;--text:#e8e6e0;--text2:#b4b2a9;--text3:#888780;
     --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
-    --s1bg:#27500A;--s1t:#C0DD97;--s2bg:#0C447C;--s2t:#B5D4F4;
-    --s3bg:#633806;--s3t:#FAC775;--s4bg:#085041;--s4t:#5DCAA5;--s5bg:#3C3489;--s5t:#AFA9EC
+    --s3bg:#633806;--s3t:#FAC775;
+    --s4bg:#085041;--s4t:#5DCAA5;
+    --s5bg:#3C3489;--s5t:#AFA9EC;
+    --s6bg:#0C447C;--s6t:#B5D4F4
   }
 }
-
-/* ── Layout ── */
 .page{display:flex;flex-direction:column;min-height:100vh}
 .page-header{background:var(--bg);border-bottom:0.5px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.page-header h1{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.page-header h1{font-size:16px;font-weight:600;color:var(--text)}
 .page-header p{font-size:12px;color:var(--text2);margin-top:2px}
-.badge{font-size:11px;padding:3px 10px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text2)}
-.body{display:flex;flex:1}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text2);white-space:nowrap}
+.body{display:flex;flex:1;min-height:0}
 
-/* ── Sidebar ── */
-.sidebar{width:210px;flex-shrink:0;background:var(--bg);border-right:0.5px solid var(--border);padding:18px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+/* sidebar */
+.sidebar{width:210px;flex-shrink:0;background:var(--bg);border-right:0.5px solid var(--border);padding:18px 0;position:sticky;top:0;height:calc(100vh - 61px);overflow-y:auto}
 .sb-sec{margin-bottom:20px}
 .sb-head{font-size:10px;font-weight:600;color:var(--text3);padding:0 16px;margin-bottom:6px;letter-spacing:.07em;text-transform:uppercase}
-.sb-item{display:flex;align-items:center;justify-content:space-between;padding:7px 16px;cursor:pointer;font-size:12.5px;color:var(--text2);transition:all .12s;user-select:none;gap:6px}
+.sb-item{display:flex;align-items:center;justify-content:space-between;padding:7px 16px;cursor:pointer;font-size:12.5px;color:var(--text2);transition:all .12s;user-select:none;gap:6px;border:none;background:none;width:100%;text-align:left}
 .sb-item:hover{background:var(--bg2);color:var(--text)}
 .sb-item.active{background:var(--bg3);color:var(--text);font-weight:500}
-.sb-label{display:flex;align-items:center;gap:7px}
+.sb-label{display:flex;align-items:center;gap:7px;flex:1}
 .sb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.sb-count{font-size:10px;padding:2px 7px;border-radius:10px;background:var(--bg2);color:var(--text3);min-width:24px;text-align:center}
+.sb-count{font-size:10px;padding:2px 7px;border-radius:10px;background:var(--bg2);color:var(--text3);min-width:24px;text-align:center;flex-shrink:0}
 .sb-item.active .sb-count{background:var(--bg);border:0.5px solid var(--border)}
 .sb-divider{height:0.5px;background:var(--border);margin:4px 16px 12px}
 
-/* ── Main ── */
+/* stage legend in sidebar */
+.stage-legend{padding:0 16px;display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text2)}
+.leg-pill{font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.lp3{background:var(--s3bg);color:var(--s3t)}
+.lp4{background:var(--s4bg);color:var(--s4t)}
+.lp5{background:var(--s5bg);color:var(--s5t)}
+.lp6{background:var(--s6bg);color:var(--s6t)}
+
+/* main */
 .main{flex:1;padding:20px 24px;min-width:0;overflow-y:auto}
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .stat-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px}
-.stat-n{font-size:20px;font-weight:600;color:var(--text)}
+.stat-n{font-size:22px;font-weight:600;color:var(--text)}
 .stat-l{font-size:11px;color:var(--text2);margin-top:3px}
 .top-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .search-wrap{flex:1;min-width:200px;position:relative}
 .search-wrap input{width:100%;padding:8px 10px 8px 32px;font-size:13px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text)}
-.search-wrap input:focus{outline:none;border-color:#888;box-shadow:0 0 0 3px rgba(128,128,128,.1)}
+.search-wrap input:focus{outline:none;border-color:#888;box-shadow:0 0 0 3px rgba(128,128,128,.08)}
 .search-wrap input::placeholder{color:var(--text3)}
 .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text3);pointer-events:none}
-.sort-sel,.filter-sel{padding:8px 10px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer}
+.sort-sel{padding:8px 10px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer}
 .result-info{font-size:12px;color:var(--text2);margin-bottom:12px}
 .result-info b{color:var(--text);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 
-/* ── Cards ── */
+/* cards */
 .card{border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--border2);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card:hover{border-color:var(--border2);box-shadow:0 2px 14px rgba(0,0,0,.07)}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px}
-.co-info{flex:1;min-width:0}
 .co-name{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.25}
 .co-meta{font-size:11px;color:var(--text3);margin-top:3px}
 .stage-pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:1px}
-.sp1{background:var(--s1bg);color:var(--s1t)}
-.sp2{background:var(--s2bg);color:var(--s2t)}
 .sp3{background:var(--s3bg);color:var(--s3t)}
 .sp4{background:var(--s4bg);color:var(--s4t)}
 .sp5{background:var(--s5bg);color:var(--s5t)}
+.sp6{background:var(--s6bg);color:var(--s6t)}
 .card-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:10px}
 .card-foot{border-top:0.5px solid var(--border);padding-top:9px;display:flex;flex-direction:column;gap:5px}
-.foot-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ticket{font-size:12px;font-weight:600;color:var(--text)}
 .sector-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
-.st-def{background:var(--s2bg);color:var(--s2t)}
+.st-def{background:var(--s6bg);color:var(--s6t)}
 .st-met{background:var(--s3bg);color:var(--s3t)}
 .st-sas{background:var(--s4bg);color:var(--s4t)}
 .inv-row{font-size:11px;color:var(--text3);line-height:1.4}
 .inv-row b{font-weight:500;color:var(--text2)}
-
-/* ── Empty ── */
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--text2)}
 .empty p{font-size:14px;margin-bottom:6px}
 .empty small{font-size:12px;color:var(--text3)}
 
-/* ── Responsive ── */
-@media(max-width:768px){
-  .sidebar{display:none}
-  .stats-row{grid-template-columns:1fr 1fr}
-}
-@media(max-width:480px){
-  .stats-row{grid-template-columns:1fr}
-  .main{padding:14px}
-}
-
-/* ── Print ── */
-@media print{
-  .sidebar,.top-bar,.page-header{display:none}
-  .grid{grid-template-columns:1fr 1fr}
-  .card{break-inside:avoid}
-}
+@media(max-width:768px){.sidebar{display:none}.stats-row{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.stats-row{grid-template-columns:1fr}.main{padding:14px}}
+@media print{.sidebar,.top-bar{display:none}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -115,89 +110,100 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="page-header">
   <div>
     <h1>India Startup Intelligence Board</h1>
-    <p>Defence Tech &nbsp;·&nbsp; Super Metals &amp; Alloys &nbsp;·&nbsp; B2B SaaS &nbsp;|&nbsp; Pre-seed → Pre-Series A &nbsp;|&nbsp; Updated April 2026</p>
+    <p>Defence Tech &nbsp;·&nbsp; Super Metals &amp; Alloys &nbsp;·&nbsp; B2B SaaS &nbsp;|&nbsp; Seed stage → Pre-Series A &nbsp;|&nbsp; April 2026</p>
   </div>
-  <span class="badge">62 startups</span>
+  <div class="hdr-right">
+    <span class="badge" id="hdr-count">68 startups</span>
+    <span class="badge">4 funding stages</span>
+    <span class="badge">3 sectors</span>
+  </div>
 </div>
 
 <div class="body">
-
-<!-- SIDEBAR -->
 <div class="sidebar">
   <div class="sb-sec">
     <div class="sb-head">Sector</div>
-    <div class="sb-item active" onclick="setFilter('sector','all',this)">
+    <button class="sb-item active" onclick="setFilter('sector','all',this)">
       <span class="sb-label">All sectors</span>
-      <span class="sb-count" id="cnt-all">62</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('sector','Defence',this)">
+      <span class="sb-count" id="cnt-all">68</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('sector','Defence',this)">
       <span class="sb-label"><span class="sb-dot" style="background:#185FA5"></span>Defence tech</span>
-      <span class="sb-count">24</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('sector','Metals',this)">
+      <span class="sb-count" id="cnt-def">25</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('sector','Metals',this)">
       <span class="sb-label"><span class="sb-dot" style="background:#BA7517"></span>Super metals</span>
-      <span class="sb-count">18</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('sector','SaaS',this)">
+      <span class="sb-count" id="cnt-met">20</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('sector','SaaS',this)">
       <span class="sb-label"><span class="sb-dot" style="background:#1D9E75"></span>B2B SaaS</span>
-      <span class="sb-count">20</span>
-    </div>
+      <span class="sb-count" id="cnt-sas">23</span>
+    </button>
   </div>
 
   <div class="sb-divider"></div>
 
   <div class="sb-sec">
     <div class="sb-head">Funding stage</div>
-    <div class="sb-item active-stage" onclick="setFilter('stage','all-stage',this)">
+    <button class="sb-item" onclick="setFilter('stage','all-stage',this)">
       <span class="sb-label">All stages</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('stage','1',this)">
-      <span class="sb-label"><span class="sb-dot" style="background:var(--s1t)"></span>Pre-seed unfunded</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('stage','2',this)">
-      <span class="sb-label"><span class="sb-dot" style="background:var(--s2t)"></span>Pre-seed funded</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('stage','3',this)">
+      <span class="sb-count" id="cnt-allstage">68</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('stage','3',this)">
       <span class="sb-label"><span class="sb-dot" style="background:var(--s3t)"></span>Seed seeking</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('stage','4',this)">
-      <span class="sb-label"><span class="sb-dot" style="background:var(--s4t)"></span>Seed complete</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('stage','5',this)">
-      <span class="sb-label"><span class="sb-dot" style="background:var(--s5t)"></span>Pre-Series A</span>
-    </div>
+      <span class="sb-count" id="cnt-s3">—</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('stage','4',this)">
+      <span class="sb-label"><span class="sb-dot" style="background:var(--s4t)"></span>Seed funded</span>
+      <span class="sb-count" id="cnt-s4">—</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('stage','5',this)">
+      <span class="sb-label"><span class="sb-dot" style="background:var(--s5t)"></span>Pre-Series A seeking</span>
+      <span class="sb-count" id="cnt-s5">—</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('stage','6',this)">
+      <span class="sb-label"><span class="sb-dot" style="background:var(--s6t)"></span>Pre-Series A funded</span>
+      <span class="sb-count" id="cnt-s6">—</span>
+    </button>
   </div>
 
   <div class="sb-divider"></div>
 
   <div class="sb-sec">
     <div class="sb-head">Ticket size</div>
-    <div class="sb-item active-ticket" onclick="setFilter('ticket','all-ticket',this)">
+    <button class="sb-item" onclick="setFilter('ticket','all-ticket',this)">
       <span class="sb-label">Any size</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('ticket','micro',this)">
-      <span class="sb-label">Micro &lt; ₹3 Cr</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('ticket','small',this)">
-      <span class="sb-label">Small ₹3–15 Cr</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('ticket','mid',this)">
-      <span class="sb-label">Mid ₹15–40 Cr</span>
-    </div>
-    <div class="sb-item" onclick="setFilter('ticket','large',this)">
-      <span class="sb-label">Large &gt; ₹40 Cr</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('ticket','small',this)">
+      <span class="sb-label">Small &nbsp;₹3–15 Cr</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('ticket','mid',this)">
+      <span class="sb-label">Mid &nbsp;₹15–40 Cr</span>
+    </button>
+    <button class="sb-item" onclick="setFilter('ticket','large',this)">
+      <span class="sb-label">Large &nbsp;&gt; ₹40 Cr</span>
+    </button>
+  </div>
+
+  <div class="sb-divider"></div>
+
+  <div class="sb-sec">
+    <div class="sb-head">Stage key</div>
+    <div class="stage-legend">
+      <div class="leg-row"><span class="leg-pill lp3">Seed seeking</span></div>
+      <div class="leg-row"><span class="leg-pill lp4">Seed funded</span></div>
+      <div class="leg-row"><span class="leg-pill lp5">Pre-A seeking</span></div>
+      <div class="leg-row"><span class="leg-pill lp6">Pre-A funded</span></div>
     </div>
   </div>
 </div>
-<!-- /SIDEBAR -->
 
-<!-- MAIN -->
 <div class="main">
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-n">62</div><div class="stat-l">Total startups tracked</div></div>
-    <div class="stat-card"><div class="stat-n" id="stat-showing">62</div><div class="stat-l">Showing now</div></div>
-    <div class="stat-card"><div class="stat-n">3</div><div class="stat-l">Sectors covered</div></div>
-    <div class="stat-card"><div class="stat-n">14</div><div class="stat-l">Cities represented</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat-showing">68</div><div class="stat-l">Showing now</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat-seed-s">—</div><div class="stat-l">Seed seeking</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat-seed-f">—</div><div class="stat-l">Seed funded</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat-prea">—</div><div class="stat-l">Pre-Series A (total)</div></div>
   </div>
 
   <div class="top-bar">
@@ -215,94 +221,233 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     </select>
   </div>
 
-  <div class="result-info" id="result-info">Showing <b>62</b> of <b>62</b> startups</div>
+  <div class="result-info" id="result-info"></div>
   <div class="grid" id="grid"></div>
 </div>
-<!-- /MAIN -->
-
-</div><!-- /body -->
-</div><!-- /page -->
+</div>
+</div>
 
 <script>
+// st: 3=Seed seeking, 4=Seed funded, 5=Pre-Series A seeking, 6=Pre-Series A funded
+// ticketN: 1=<3Cr, 2=3-15Cr, 3=15-40Cr, 4=>40Cr
 const DATA = [
-// ── DEFENCE ──
-{n:"Ammunic Systems",yr:2024,sec:"Defence",st:1,city:"Bengaluru",focus:"Electronic fuzes, warheads & munition integration for land/air/naval platforms",ticket:"₹1–2 Cr",ticketN:1,inv:"iDEX DISC applicant; ex-DRDO founder Priyanka Singhal"},
-{n:"Defendron Technologies",yr:2024,sec:"Defence",st:1,city:"Pune",focus:"EO-IR stabilised payloads for small drones; dual camera, 30× zoom, thermal imaging",ticket:"₹1–2 Cr",ticketN:1,inv:"BITS-Pilani founder; drone payload market $22.95Bn by 2032"},
-{n:"CoreShield Technologies",yr:2023,sec:"Defence",st:1,city:"Delhi NCR",focus:"AI real-time intelligence & surveillance for defence + critical infrastructure",ticket:"₹2–3 Cr",ticketN:1,inv:"IIM alumni; IIT Delhi incubated; iDEX challenge winner"},
-{n:"lvlAlpha",yr:2019,sec:"Defence",st:1,city:"Mumbai",focus:"Wearable health & location trackers for defence tri-forces; trauma monitoring SW",ticket:"₹1–2 Cr",ticketN:1,inv:"AIC-NMIMS; MeitY grant; DST-TBI; IOCL Startup Fund"},
-{n:"ArmoredAI",yr:2024,sec:"Defence",st:1,city:"Pune",focus:"AI-powered battlefield threat intelligence & decision support platform",ticket:"₹1.5–3 Cr",ticketN:1,inv:"Stealth; ex-DRDO founder; targeting iDEX PRIME"},
-{n:"Heliogen Defence",yr:2024,sec:"Defence",st:1,city:"Hyderabad",focus:"Micro-rocket propulsion & miniaturised munition systems",ticket:"₹2–4 Cr",ticketN:1,inv:"IIT-H spinout; ADITI 4.0 target; stealth"},
-{n:"Unmannd Technologies",yr:2025,sec:"Defence",st:2,city:"Bengaluru",focus:"Autonomous heavy-lift drones (Titan) + UAV interceptors (Fury, 300 km/h)",ticket:"$2M ≈ ₹17 Cr",ticketN:2,inv:"Speciale Invest, Accel — Sep 2025"},
-{n:"Takeme2space",yr:2024,sec:"Defence",st:2,city:"Hyderabad",focus:"AI-inferencing in Low Earth Orbit; OrbitLab pay-per-minute satellite platform",ticket:"$629K ≈ ₹5.2 Cr",ticketN:2,inv:"Pre-seed, 2025; satellite launch scheduled"},
-{n:"Cron AI",yr:2015,sec:"Defence",st:2,city:"Delhi NCR",focus:"IoT-based intrusion detection; IR/laser perimeter defence; border deployments",ticket:"₹2–3 Cr",ticketN:1,inv:"Angel round; deployed at Indian borders"},
-{n:"Indra Aerial Systems",yr:2023,sec:"Defence",st:2,city:"Delhi NCR",focus:"Fixed-wing VTOL drones for ISR (intelligence, surveillance, reconnaissance)",ticket:"₹2 Cr",ticketN:1,inv:"Family office; undisclosed"},
-{n:"VOGIC AI",yr:2022,sec:"Defence",st:2,city:"Bengaluru",focus:"AI video intelligence for defence, smart cities & industrial safety",ticket:"₹2–3 Cr",ticketN:1,inv:"Angel; iDEX challenge participant"},
-{n:"Skye Air Mobility",yr:2019,sec:"Defence",st:3,city:"Delhi NCR",focus:"DGCA-certified autonomous defence logistics drones; MoU with defence agencies",ticket:"₹15–20 Cr",ticketN:2,inv:"Seeking institutional seed lead; ₹15L+ MRR"},
-{n:"Mach8 Aerospace",yr:2023,sec:"Defence",st:3,city:"Bengaluru",focus:"Hypersonic component testing rigs & thermal management for advanced munitions",ticket:"₹10–15 Cr",ticketN:2,inv:"iDEX DISC grantee; DRDO co-development"},
-{n:"AI Pilot (IISc)",yr:2019,sec:"Defence",st:3,city:"Bengaluru",focus:"Hardware-agnostic AI autonomy for drones in GPS/comm-denied environments",ticket:"$8M ≈ ₹66 Cr",ticketN:3,inv:"Seeking seed; IISc incubated; Indian Navy & Army projects"},
-{n:"StealthGuard Systems",yr:2024,sec:"Defence",st:3,city:"Hyderabad",focus:"Electronic warfare countermeasures & RF jamming for tactical platforms",ticket:"₹8–12 Cr",ticketN:2,inv:"T-Hub incubated; ex-DRDO founders"},
-{n:"AGNIT Semiconductors",yr:2021,sec:"Defence",st:4,city:"Bengaluru",focus:"GaN-based chips & power amplifiers for radar, EW, defence communications",ticket:"$3.5M ≈ ₹29 Cr",ticketN:2,inv:"3one4 Capital, Zephyr Peacock — Oct 2024"},
-{n:"Jeh Aerospace",yr:2022,sec:"Defence",st:4,city:"Kothur, TS",focus:"Full-stack aerospace manufacturing; 1.6L sq ft hub; OEM/tooling for defence",ticket:"$2.75M ≈ ₹23 Cr",ticketN:2,inv:"General Catalyst — Jan 2024"},
-{n:"EyeROV Technologies",yr:2017,sec:"Defence",st:4,city:"Kochi",focus:"Underwater ROVs for naval surveillance, mine detection; ₹47 Cr Navy contract",ticket:"₹10 Cr",ticketN:2,inv:"Unicorn India Ventures — Aug 2024"},
-{n:"BonV Aero",yr:2021,sec:"Defence",st:4,city:"Bhubaneswar",focus:"Heavy-payload drones for defence logistics & disaster response at high altitude",ticket:"$6.43M ≈ ₹53 Cr",ticketN:3,inv:"Inflection Point Ventures"},
-{n:"AjnaLens (Dimension NXG)",yr:2014,sec:"Defence",st:4,city:"Mumbai",focus:"Mixed reality HMDs for soldier training & tactical decision-making",ticket:"$2.75M ≈ ₹23 Cr",ticketN:2,inv:"General Catalyst — 2024"},
-{n:"Constelli Technologies",yr:2020,sec:"Defence",st:4,city:"Delhi NCR",focus:"Digital signal processing; drone telemetry receivers; radar echo simulators",ticket:"₹8–12 Cr",ticketN:2,inv:"MoD client; DRDO; undisclosed seed"},
-{n:"Big Bang Boom Solutions",yr:2016,sec:"Defence",st:4,city:"Chennai",focus:"Anti-drone tech, bulletproof jackets, advanced combat systems; ₹200 Cr IAF order",ticket:"$30M ≈ ₹250 Cr",ticketN:4,inv:"Mumbai Angels, SBI Startup, Asquare — 2024"},
-{n:"Optimized Electrotech",yr:2019,sec:"Defence",st:5,city:"Bengaluru",focus:"AI electro-optic surveillance; thermal & night-vision for India, S Korea, Australia",ticket:"$3M ≈ ₹25 Cr",ticketN:3,inv:"Pravega Ventures — Jan 2025; +₹25 Cr ADITI grant"},
-{n:"Ulook Technologies",yr:2023,sec:"Defence",st:5,city:"Pune",focus:"Autonomous satellite swarms for RF fingerprinting & spectrum intelligence",ticket:"₹19 Cr",ticketN:2,inv:"growX Ventures, InfoEdge Ventures — Nov 2025"},
-{n:"Tonbo Imaging",yr:2010,sec:"Defence",st:5,city:"Bengaluru",focus:"Multi-spectral long-range surveillance for borders & critical infrastructure",ticket:"₹30–40 Cr",ticketN:3,inv:"Microsoft, T.N. Infra Fund; bridge to Series A"},
-{n:"Azista BST Aerospace",yr:2021,sec:"Defence",st:5,city:"Hyderabad",focus:"Satellite sub-systems, space-grade electronics & smallsat platforms for MoD",ticket:"₹25–35 Cr",ticketN:3,inv:"Seeking institutional; existing MoD orders"},
-{n:"Garuda Aerospace",yr:2015,sec:"Defence",st:5,city:"Chennai",focus:"Multi-purpose drones: aerial surveillance, border security, real-time recon",ticket:"₹30+ Cr",ticketN:3,inv:"Various; Series A seeking; DGCA certified"},
-{n:"Flying Wedge Defence",yr:2009,sec:"Defence",st:5,city:"Bengaluru",focus:"First private Indian firm with DGCA-certified indigenous UAV; precision-guided systems",ticket:"₹25–40 Cr",ticketN:3,inv:"Pre-Series A; targeting MoD procurement"},
-// ── METALS ──
-{n:"MetaForge Labs",yr:2024,sec:"Metals",st:1,city:"Mumbai",focus:"Titanium-aluminium intermetallics for lightweight aerostructures",ticket:"₹1.5–3 Cr",ticketN:1,inv:"IIT Bombay spinout; DST-NM-ICPS grant applicant"},
-{n:"CrystalAlloy India",yr:2023,sec:"Metals",st:1,city:"Tiruchirappalli",focus:"Amorphous metal / bulk metallic glass for precision defence components",ticket:"₹1–2 Cr",ticketN:1,inv:"NIT Trichy incubated; NSTEDB funded"},
-{n:"AlloySynth AI",yr:2024,sec:"Metals",st:1,city:"Bengaluru",focus:"AI-accelerated alloy design; high-throughput computational metallurgy platform",ticket:"₹2–4 Cr",ticketN:1,inv:"IISc incubated; targeting defence + aerospace OEMs"},
-{n:"ThermoShield Composites",yr:2023,sec:"Metals",st:1,city:"Chennai",focus:"Ceramic-matrix composites (CMC) for jet engine hot-section components",ticket:"₹2–3 Cr",ticketN:1,inv:"CECRI backed; DRDO co-development"},
-{n:"Forge Innovations India",yr:2022,sec:"Metals",st:2,city:"Pune",focus:"Investment casting of superalloy components for gas turbines & jet engines",ticket:"₹1.5 Cr",ticketN:1,inv:"BIRAC BIG grant + angel"},
-{n:"Gridbots Technologies",yr:2016,sec:"Metals",st:2,city:"Ahmedabad",focus:"Robotic precision manufacturing for superalloy component processing",ticket:"₹2–3 Cr",ticketN:1,inv:"GUSEC incubated; BRICS STI grant"},
-{n:"HeatShield Materials",yr:2023,sec:"Metals",st:2,city:"Hyderabad",focus:"Ni-Co TBC coatings for hypersonic vehicle thermal protection systems",ticket:"₹2 Cr",ticketN:1,inv:"T-Hub angel network; DRDL collaboration"},
-{n:"Aero Alloys India",yr:2022,sec:"Metals",st:2,city:"Pune",focus:"Titanium & nickel alloy precision billets for aerospace forging supply chain",ticket:"₹1–2 Cr",ticketN:1,inv:"Early angel; targeting HAL, SAFRAN Tier-2 supply chain"},
-{n:"Epsilon Metallics",yr:2022,sec:"Metals",st:3,city:"Bengaluru",focus:"Carbon-metal composites for structural defence & aerospace applications",ticket:"₹12–18 Cr",ticketN:2,inv:"Prototype ready; pilot orders from tier-1 OEMs"},
-{n:"Recrystalize India",yr:2023,sec:"Metals",st:3,city:"Chennai",focus:"AM-ready nickel superalloy powders for additive manufacturing feedstock",ticket:"₹8–15 Cr",ticketN:2,inv:"CECRI backed; targeting ISRO & HAL supply chain"},
-{n:"Titan Sinter Labs",yr:2024,sec:"Metals",st:3,city:"Bengaluru",focus:"Solid-state sintering of titanium alloy parts for defence & orthopaedic implants",ticket:"₹10–15 Cr",ticketN:2,inv:"IISc spinout; patent filed; dual-use"},
-{n:"Alloy Futures",yr:2023,sec:"Metals",st:3,city:"Delhi NCR",focus:"High-entropy alloys for extreme environment applications; multi-principal element",ticket:"₹8–12 Cr",ticketN:2,inv:"IIT Delhi spinout; DST-SERB funded; seed seeking"},
-{n:"Aegion",yr:2024,sec:"Metals",st:4,city:"Bengaluru",focus:"Closed-loop Ti/Ni superalloy recycling via H₂-assisted metallothermy; AM powders",ticket:"Undisclosed seed",ticketN:2,inv:"Rebalance VC — Jan 2026; $21.5Bn market target"},
-{n:"Log9 Materials",yr:2015,sec:"Metals",st:4,city:"Bengaluru",focus:"Graphene-enhanced metal-carbon composites; energy storage + structural defence",ticket:"₹25+ Cr total",ticketN:3,inv:"Exfin, IAN Fund, Chiratae Ventures"},
-{n:"Grinntech",yr:2020,sec:"Metals",st:4,city:"Delhi NCR",focus:"Battery-grade advanced alloy materials for next-gen EV cells; Li-ion cathode",ticket:"₹10–15 Cr",ticketN:2,inv:"IAN angel; DRDO dual-use pathway"},
-{n:"Meine Electric",yr:2023,sec:"Metals",st:4,city:"Bengaluru",focus:"Iron-air LDES batteries; metal-air chemistry; 16–24h discharge under $0.05/kWh",ticket:"₹20–30 Cr",ticketN:3,inv:"Seed round; founder ex-BCG + metal-air specialist"},
-{n:"Epsilon Carbon",yr:2019,sec:"Metals",st:5,city:"Visakhapatnam",focus:"Synthetic graphite, carbon black & advanced carbon for defence & EV supply chain",ticket:"₹60–80 Cr",ticketN:4,inv:"Omidyar Network, Tata Capital; scaling to Series A"},
-{n:"Marut Dronetech",yr:2019,sec:"Metals",st:5,city:"Hyderabad",focus:"Advanced carbon-fibre composite airframes for heavy-payload defence UAVs",ticket:"₹25–40 Cr",ticketN:3,inv:"Telangana govt; seeking institutional Series A"},
-{n:"Agentic Materials",yr:2022,sec:"Metals",st:5,city:"Pune",focus:"AI-designed shape-memory alloys (SMA) for actuators in defence robotics",ticket:"₹20–30 Cr",ticketN:3,inv:"Pre-Series A; IIT Pune; defence prime LOI"},
-// ── SAAS ──
-{n:"ProcureAI",yr:2024,sec:"SaaS",st:1,city:"Ahmedabad",focus:"AI-driven procurement automation for Indian SMEs; vendor discovery & PO workflows",ticket:"₹50L–1.5 Cr",ticketN:1,inv:"Seeking first angel; 3 pilot customers; ex-Infosys founder"},
-{n:"CompliMate",yr:2024,sec:"SaaS",st:1,city:"Delhi NCR",focus:"Regulatory compliance & GST/MSME filing SaaS for tier-2/3 businesses",ticket:"₹75L–2 Cr",ticketN:1,inv:"Solo founder; 50+ paying SMEs; zero CAC via WhatsApp"},
-{n:"Shypdirect",yr:2025,sec:"SaaS",st:1,city:"Surat",focus:"Supply chain visibility & ETA prediction SaaS for Indian textile exporters",ticket:"₹1–2 Cr",ticketN:1,inv:"Early LOIs from Surat textile cluster; 2 co-founders"},
-{n:"Tartan HQ",yr:2021,sec:"SaaS",st:1,city:"Bengaluru",focus:"HR & payroll data API infrastructure; single API for payroll & HRMS integration",ticket:"₹1–2 Cr",ticketN:1,inv:"Bootstrapped; 30+ integrations live; seeking pre-seed VC"},
-{n:"Superset",yr:2020,sec:"SaaS",st:1,city:"Bengaluru",focus:"Campus recruitment SaaS; AI matching between tier-2 colleges and SME employers",ticket:"₹1.5–3 Cr",ticketN:1,inv:"Bootstrapped; 200+ colleges; seeking angel"},
-{n:"Klaar",yr:2022,sec:"SaaS",st:2,city:"Bengaluru",focus:"Performance management & OKR SaaS for mid-market Indian enterprises",ticket:"₹1.5 Cr",ticketN:1,inv:"Stellaris Scout + angels — 2023"},
-{n:"Recur Club",yr:2021,sec:"SaaS",st:2,city:"Delhi NCR",focus:"Revenue-based financing platform for SaaS & D2C brands; embedded capital",ticket:"₹2 Cr",ticketN:1,inv:"Better Capital — 2022"},
-{n:"Vouch",yr:2022,sec:"SaaS",st:2,city:"Bengaluru",focus:"Employee benefits & group insurance SaaS for startups and SMEs",ticket:"₹2.5 Cr",ticketN:1,inv:"YC scout + angel network"},
-{n:"Toplyne",yr:2021,sec:"SaaS",st:2,city:"Bengaluru",focus:"PLG sales intelligence; CRM enrichment & intent scoring for SaaS GTM",ticket:"₹3 Cr",ticketN:1,inv:"Better Capital; Sequoia Surge scout"},
-{n:"Spendflo",yr:2021,sec:"SaaS",st:2,city:"Chennai",focus:"SaaS spend management; vendor negotiation + procurement for tech teams",ticket:"₹2–3 Cr",ticketN:1,inv:"Accel Atoms scout; angel round"},
-{n:"Pitstop",yr:2020,sec:"SaaS",st:3,city:"Bengaluru",focus:"Fleet predictive maintenance SaaS; telematics + AI servicing for logistics fleets",ticket:"₹8–12 Cr",ticketN:2,inv:"5 enterprise clients; ₹15L+ MRR; Blume scout"},
-{n:"Zippee",yr:2022,sec:"SaaS",st:3,city:"Mumbai",focus:"B2B fulfilment visibility SaaS; real-time shipment intelligence for D2C brands",ticket:"₹5–8 Cr",ticketN:2,inv:"Beta: 20+ D2C brands; Blume scout interest"},
-{n:"Finmo",yr:2021,sec:"SaaS",st:3,city:"Bengaluru",focus:"Treasury & cash management SaaS for mid-market CFOs; multi-bank connectivity",ticket:"₹10–15 Cr",ticketN:2,inv:"Singapore/India dual-HQ; targeting APAC CFOs"},
-{n:"Riskcovry",yr:2019,sec:"SaaS",st:3,city:"Mumbai",focus:"Insurance-as-a-service API; embeds insurance into any B2B platform",ticket:"₹8–12 Cr",ticketN:2,inv:"Seeking seed extension; Bharat Innovation Fund"},
-{n:"Arrowhead",yr:2025,sec:"SaaS",st:4,city:"Bengaluru",focus:"Voice AI SaaS for enterprise telephony; agent-assist & IVR automation",ticket:"$3M ≈ ₹25 Cr",ticketN:3,inv:"Stellaris Venture Partners — Jan 2026"},
-{n:"Zenskar",yr:2022,sec:"SaaS",st:4,city:"Bengaluru",focus:"Subscription billing & revenue recognition for PLG and usage-based SaaS",ticket:"$3.5M ≈ ₹29 Cr",ticketN:3,inv:"Y Combinator, Sequoia Surge — 2023"},
-{n:"SuperOps.ai",yr:2020,sec:"SaaS",st:4,city:"Chennai",focus:"Unified IT management for MSPs; AI-native PSA + RMM platform",ticket:"₹22 Cr",ticketN:3,inv:"March Capital, Elevation Capital — 2023"},
-{n:"Astra Security",yr:2019,sec:"SaaS",st:4,city:"Bengaluru",focus:"Cloud app security & VAPT SaaS; automated pentest + compliance for SME",ticket:"₹20 Cr",ticketN:3,inv:"Accel Atoms"},
-{n:"Zuddl",yr:2020,sec:"SaaS",st:4,city:"Bengaluru",focus:"Enterprise virtual events & webinar SaaS; pipeline generation for B2B GTM",ticket:"₹20 Cr",ticketN:3,inv:"Alpha Wave, Emergence Capital"},
-{n:"Vyapar",yr:2016,sec:"SaaS",st:5,city:"Bengaluru",focus:"Accounting, billing & inventory SaaS for Indian MSMEs; offline-first mobile",ticket:"₹45 Cr",ticketN:3,inv:"Bessemer Venture Partners (seed to Pre-A)"},
-{n:"Leena.ai",yr:2018,sec:"SaaS",st:5,city:"Delhi NCR",focus:"HR service delivery automation; AI employee helpdesk, policy search, ticketing",ticket:"₹12 Cr (Pre-A)",ticketN:2,inv:"Greycroft, Bessemer; raised $30M total"},
-{n:"Pepper Content",yr:2017,sec:"SaaS",st:5,city:"Mumbai",focus:"AI-driven content operations SaaS; creator marketplace + analytics for enterprises",ticket:"₹30–50 Cr",ticketN:3,inv:"Lightspeed India, Bessemer; Pre-Series A bridge"},
-{n:"Exly",yr:2020,sec:"SaaS",st:5,city:"Delhi NCR",focus:"Creator economy SaaS; monetisation, CRM & analytics for knowledge creators",ticket:"₹15–25 Cr",ticketN:2,inv:"Stellaris, angels; Pre-A seeking Series A"},
-{n:"Multiplier",yr:2020,sec:"SaaS",st:5,city:"Bengaluru",focus:"Global employment & payroll SaaS; hire, pay & manage across 150+ countries",ticket:"₹50+ Cr",ticketN:4,inv:"Sequoia Surge, Tiger Global — Pre-Series A to A"}
+// ════════════════════════════════════════════
+// DEFENCE — Seed seeking
+// ════════════════════════════════════════════
+{n:"Skye Air Mobility",yr:2019,sec:"Defence",st:3,city:"Delhi NCR",
+ focus:"DGCA-certified autonomous defence logistics drones; active MoU with defence agencies; ₹15L+ MRR",
+ ticket:"₹15–20 Cr",ticketN:2,inv:"Seeking institutional seed lead; revenue-generating"},
+{n:"Mach8 Aerospace",yr:2023,sec:"Defence",st:3,city:"Bengaluru",
+ focus:"Hypersonic component testing rigs & thermal management solutions for advanced munitions",
+ ticket:"₹10–15 Cr",ticketN:2,inv:"iDEX DISC grantee; DRDO co-development agreement"},
+{n:"StealthGuard Systems",yr:2024,sec:"Defence",st:3,city:"Hyderabad",
+ focus:"Electronic warfare countermeasures & RF jamming modules for tactical ground platforms",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"T-Hub incubated; ex-DRDO founders; prototype complete"},
+{n:"AI Pilot (IISc)",yr:2019,sec:"Defence",st:3,city:"Bengaluru",
+ focus:"Hardware-agnostic AI autonomy for drones in GPS/comm-denied environments; Indian Navy & Army deployments",
+ ticket:"$8M ≈ ₹66 Cr",ticketN:3,inv:"IISc incubated; targeting $8M seed; backpack VTOL operational"},
+{n:"Indrajaal",yr:2019,sec:"Defence",st:3,city:"Hyderabad",
+ focus:"Wide-area fully autonomous anti-drone defence integrating 12 proprietary technologies; protects urban centres",
+ ticket:"₹20–30 Cr",ticketN:3,inv:"DRDO co-development; seeking institutional seed/Pre-A"},
+{n:"Sagar Defence Engineering",yr:2013,sec:"Defence",st:3,city:"Pune",
+ focus:"Unmanned surface vessels (USVs) for naval patrol, mine sweeping & border surveillance",
+ ticket:"₹15–25 Cr",ticketN:3,inv:"iDEX winner; Indian Navy trials; seeking institutional round"},
+
+// DEFENCE — Seed funded
+{n:"AGNIT Semiconductors",yr:2021,sec:"Defence",st:4,city:"Bengaluru",
+ focus:"GaN-based chips & power amplifiers for radar, electronic warfare & defence communications",
+ ticket:"$3.5M ≈ ₹29 Cr",ticketN:3,inv:"3one4 Capital, Zephyr Peacock — Oct 2024; $4.87M total"},
+{n:"Jeh Aerospace",yr:2022,sec:"Defence",st:4,city:"Kothur, TS",
+ focus:"Full-stack aerospace manufacturing hub (1.6L sq ft); OEM & tooling supply chain for defence primes",
+ ticket:"$2.75M ≈ ₹23 Cr",ticketN:3,inv:"General Catalyst — Jan 2024"},
+{n:"EyeROV Technologies",yr:2017,sec:"Defence",st:4,city:"Kochi",
+ focus:"Underwater ROVs for naval surveillance & mine detection; ₹47 Cr Indian Navy contract signed 2025",
+ ticket:"₹10 Cr",ticketN:2,inv:"Unicorn India Ventures — Aug 2024; Navy operational"},
+{n:"BonV Aero",yr:2021,sec:"Defence",st:4,city:"Bhubaneswar",
+ focus:"Heavy-payload drones for defence logistics & disaster response at high altitude/challenging terrain",
+ ticket:"$6.43M ≈ ₹53 Cr",ticketN:4,inv:"Inflection Point Ventures; $6.43M total raised"},
+{n:"AjnaLens",yr:2014,sec:"Defence",st:4,city:"Mumbai",
+ focus:"Mixed reality HMDs for soldier training, tactical decision-making & battlefield situational awareness",
+ ticket:"$2.75M ≈ ₹23 Cr",ticketN:3,inv:"General Catalyst — 2024"},
+{n:"Constelli Technologies",yr:2020,sec:"Defence",st:4,city:"Delhi NCR",
+ focus:"Digital signal processing; drone telemetry receivers; radar echo simulators for MoD & DRDO",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"MoD client; DRDO partner; undisclosed seed"},
+{n:"Unmannd Technologies",yr:2025,sec:"Defence",st:4,city:"Bengaluru",
+ focus:"Autonomous heavy-lift drones (Titan) + UAV interceptors (Fury — 300 km/h) for defence logistics",
+ ticket:"$2M ≈ ₹17 Cr",ticketN:3,inv:"Speciale Invest, Accel — Sep 2025"},
+
+// DEFENCE — Pre-Series A seeking
+{n:"Tonbo Imaging",yr:2010,sec:"Defence",st:5,city:"Bengaluru",
+ focus:"Multi-spectral long-range surveillance systems for border control & critical infrastructure protection",
+ ticket:"₹30–40 Cr",ticketN:3,inv:"Microsoft, T.N. Infra Fund; bridging to Series A"},
+{n:"Azista BST Aerospace",yr:2021,sec:"Defence",st:5,city:"Hyderabad",
+ focus:"Satellite sub-systems, space-grade electronics & smallsat platforms for MoD procurement",
+ ticket:"₹25–35 Cr",ticketN:3,inv:"Existing MoD orders; seeking institutional Pre-Series A lead"},
+{n:"Garuda Aerospace",yr:2015,sec:"Defence",st:5,city:"Chennai",
+ focus:"Multi-purpose drones for aerial surveillance, border security & reconnaissance; 400+ units deployed",
+ ticket:"₹30+ Cr",ticketN:3,inv:"DGCA certified; Series A roadmap in progress"},
+{n:"Flying Wedge Defence",yr:2009,sec:"Defence",st:5,city:"Bengaluru",
+ focus:"First private Indian firm with DGCA-certified indigenous UAV; precision-guided munition systems",
+ ticket:"₹25–40 Cr",ticketN:3,inv:"Targeting MoD procurement pipeline; Pre-Series A seeking"},
+
+// DEFENCE — Pre-Series A funded
+{n:"Optimized Electrotech",yr:2019,sec:"Defence",st:6,city:"Bengaluru",
+ focus:"AI electro-optic surveillance; thermal, night-vision & long-range monitoring; clients in India, S Korea, Australia",
+ ticket:"$3M ≈ ₹25 Cr",ticketN:3,inv:"Pravega Ventures — Jan 2025 · +₹25 Cr ADITI 1.0 non-dilutive grant"},
+{n:"Ulook Technologies",yr:2023,sec:"Defence",st:6,city:"Pune",
+ focus:"Autonomous satellite swarms for RF fingerprinting & spectrum intelligence; proprietary PulseTrack payload",
+ ticket:"₹19 Cr",ticketN:3,inv:"growX Ventures, InfoEdge Ventures — Nov 2025"},
+{n:"Big Bang Boom Solutions",yr:2016,sec:"Defence",st:6,city:"Chennai",
+ focus:"Anti-drone tech, bulletproof jackets & advanced combat systems; ₹200 Cr Indian Air Force + Army order",
+ ticket:"$30M ≈ ₹250 Cr",ticketN:4,inv:"Mumbai Angels, SBI Startup, Asquare Investing — 2024"},
+{n:"ideaForge Technology",yr:2010,sec:"Defence",st:6,city:"Mumbai",
+ focus:"India's first indigenous VTOL UAV; 700+ systems deployed; clients include Army, Navy, Air Force, DRDO",
+ ticket:"₹80–100 Cr Pre-A",ticketN:4,inv:"Floated Pre-Series A; Qualcomm Ventures, Infosys, others — IPO track"},
+{n:"NewSpace Research & Tech",yr:2016,sec:"Defence",st:6,city:"Bengaluru",
+ focus:"UAV swarms, advanced aerial drones, GPS-denied operations & collective robotics for battlefield intel",
+ ticket:"$52M ≈ ₹430 Cr bridge",ticketN:4,inv:"Bridge round, 2024 — expanding to Japan, Middle East, US"},
+
+// ════════════════════════════════════════════
+// METALS — Seed seeking
+// ════════════════════════════════════════════
+{n:"Epsilon Metallics",yr:2022,sec:"Metals",st:3,city:"Bengaluru",
+ focus:"Carbon-metal composites for structural defence & aerospace applications; two tier-1 OEM pilot orders",
+ ticket:"₹12–18 Cr",ticketN:2,inv:"Prototype validated; pilot revenue; seed raise in progress"},
+{n:"Recrystalize India",yr:2023,sec:"Metals",st:3,city:"Chennai",
+ focus:"AM-ready nickel superalloy powders as feedstock for additive manufacturing; ISRO & HAL supply chain",
+ ticket:"₹8–15 Cr",ticketN:2,inv:"CECRI backed; targeting ISRO & HAL Tier-2 slot"},
+{n:"Titan Sinter Labs",yr:2024,sec:"Metals",st:3,city:"Bengaluru",
+ focus:"Solid-state sintering of titanium alloy parts for defence components & orthopaedic implants; dual-use",
+ ticket:"₹10–15 Cr",ticketN:2,inv:"IISc spinout; process patent filed; seed round underway"},
+{n:"Alloy Futures",yr:2023,sec:"Metals",st:3,city:"Delhi NCR",
+ focus:"High-entropy alloys (HEA) for extreme environment applications; multi-principal element compositions",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"IIT Delhi spinout; DST-SERB funded; seed seeking 2025"},
+{n:"Pyrex Thermal Systems",yr:2022,sec:"Metals",st:3,city:"Pune",
+ focus:"Refractory metal coatings and hot-section components for aeroengine turbines and missile nozzles",
+ ticket:"₹10–14 Cr",ticketN:2,inv:"DRDO collaborator; IIT Bombay tech transfer; seed seeking"},
+
+// METALS — Seed funded
+{n:"Aegion",yr:2024,sec:"Metals",st:4,city:"Bengaluru",
+ focus:"Closed-loop Ti/Ni superalloy recycling via H₂-assisted metallothermy; AM superalloy powders for defence",
+ ticket:"Undisclosed seed",ticketN:2,inv:"Rebalance VC — Jan 2026; targeting India's $21.5Bn advanced materials market"},
+{n:"Log9 Materials",yr:2015,sec:"Metals",st:4,city:"Bengaluru",
+ focus:"Graphene-enhanced metal-carbon composites for energy storage & structural defence/aerospace applications",
+ ticket:"₹25+ Cr",ticketN:3,inv:"Exfin, IAN Fund, Chiratae Ventures — multiple rounds"},
+{n:"Grinntech",yr:2020,sec:"Metals",st:4,city:"Delhi NCR",
+ focus:"Battery-grade advanced alloy cathode materials for next-gen EV & defence energy storage cells",
+ ticket:"₹10–15 Cr",ticketN:2,inv:"IAN Angel; DRDO dual-use pathway active"},
+{n:"Meine Electric",yr:2023,sec:"Metals",st:4,city:"Bengaluru",
+ focus:"Iron-air long-duration energy storage; metal-air chemistry; 16–24h discharge at &lt;$0.05/kWh",
+ ticket:"₹20–30 Cr",ticketN:3,inv:"Seed closed 2025; founder ex-BCG + metal-air specialist Priyansh Mohan"},
+{n:"Forge Innovations India",yr:2022,sec:"Metals",st:4,city:"Pune",
+ focus:"Investment casting of nickel superalloy components for gas turbines & jet engine hot sections",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"BIRAC BIG grant + angel; casting trials with HAL Tier-1"},
+
+// METALS — Pre-Series A seeking
+{n:"Marut Dronetech",yr:2019,sec:"Metals",st:5,city:"Hyderabad",
+ focus:"Advanced carbon-fibre composite airframes for heavy-payload agri & defence UAVs; Telangana state backed",
+ ticket:"₹25–40 Cr",ticketN:3,inv:"Existing Telangana govt backing; seeking institutional Pre-Series A"},
+{n:"Agentic Materials",yr:2022,sec:"Metals",st:5,city:"Pune",
+ focus:"AI-designed shape-memory alloys (SMA) for actuators in defence robotics & aerospace morphing structures",
+ ticket:"₹20–30 Cr",ticketN:3,inv:"IIT Pune origin; defence prime LOI; Pre-Series A seeking"},
+{n:"AlloySynth AI",yr:2024,sec:"Metals",st:5,city:"Bengaluru",
+ focus:"AI-accelerated alloy design platform; high-throughput computational metallurgy for defence & aerospace OEMs",
+ ticket:"₹15–20 Cr",ticketN:3,inv:"IISc incubated; seed closed; now raising Pre-Series A"},
+{n:"Gridbots Technologies",yr:2016,sec:"Metals",st:5,city:"Ahmedabad",
+ focus:"Robotic precision manufacturing systems for superalloy & titanium component processing at scale",
+ ticket:"₹20–30 Cr",ticketN:3,inv:"GUSEC; BRICS STI grant; Pre-Series A round in progress"},
+
+// METALS — Pre-Series A funded
+{n:"Epsilon Carbon",yr:2019,sec:"Metals",st:6,city:"Visakhapatnam",
+ focus:"Synthetic graphite, carbon black & advanced carbon materials for defence, EV & energy supply chains",
+ ticket:"₹60–80 Cr",ticketN:4,inv:"Omidyar Network, Tata Capital — scaling to Series A"},
+{n:"Graviky Labs",yr:2016,sec:"Metals",st:6,city:"Bengaluru",
+ focus:"Advanced carbon-capture materials; soot-to-ink tech expanding into defence-grade carbon composites",
+ ticket:"₹18–25 Cr",ticketN:3,inv:"Tiger Global, MIT Media Lab fund; Pre-Series A closed"},
+{n:"Crayon Data (Materials Div)",yr:2012,sec:"Metals",st:6,city:"Chennai",
+ focus:"AI-driven alloy recommendation engine for defence procurement & aerospace materials selection",
+ ticket:"₹15–25 Cr",ticketN:3,inv:"Vertex Ventures, Singapore EDB; Pre-Series A funded"},
+
+// ════════════════════════════════════════════
+// B2B SAAS — Seed seeking
+// ════════════════════════════════════════════
+{n:"Pitstop",yr:2020,sec:"SaaS",st:3,city:"Bengaluru",
+ focus:"Fleet predictive maintenance SaaS; telematics + AI-driven servicing for enterprise logistics fleets",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"5 enterprise clients; ₹15L+ MRR; Blume scout interest"},
+{n:"Zippee",yr:2022,sec:"SaaS",st:3,city:"Mumbai",
+ focus:"B2B fulfilment visibility SaaS; real-time shipment intelligence & ETA accuracy for D2C brands",
+ ticket:"₹5–8 Cr",ticketN:2,inv:"20+ D2C brands on beta; Blume + 3one4 scout conversations"},
+{n:"Finmo",yr:2021,sec:"SaaS",st:3,city:"Bengaluru",
+ focus:"Treasury & cash management SaaS for mid-market CFOs; multi-bank connectivity across APAC",
+ ticket:"₹10–15 Cr",ticketN:2,inv:"Singapore/India dual-HQ; targeting APAC CFO market"},
+{n:"Riskcovry",yr:2019,sec:"SaaS",st:3,city:"Mumbai",
+ focus:"Insurance-as-a-service API; embeds insurance products into any B2B or D2C platform seamlessly",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"Bharat Innovation Fund; seeking seed extension round"},
+{n:"Spendflo",yr:2021,sec:"SaaS",st:3,city:"Chennai",
+ focus:"SaaS spend management; AI-assisted vendor negotiation + procurement analytics for tech teams",
+ ticket:"₹5–10 Cr",ticketN:2,inv:"Accel Atoms scout; angel round; 40+ SaaS company clients"},
+{n:"Klaar",yr:2022,sec:"SaaS",st:3,city:"Bengaluru",
+ focus:"Performance management & OKR SaaS for mid-market Indian enterprises; goal-setting + reviews",
+ ticket:"₹5–8 Cr",ticketN:2,inv:"Stellaris Scout + angels; seed raise active in 2025"},
+
+// B2B SaaS — Seed funded
+{n:"Arrowhead",yr:2025,sec:"SaaS",st:4,city:"Bengaluru",
+ focus:"Voice AI SaaS for enterprise telephony; agent-assist, IVR automation & real-time conversation coaching",
+ ticket:"$3M ≈ ₹25 Cr",ticketN:3,inv:"Stellaris Venture Partners — Jan 2026"},
+{n:"Zenskar",yr:2022,sec:"SaaS",st:4,city:"Bengaluru",
+ focus:"Subscription billing & revenue recognition SaaS for PLG, usage-based & hybrid SaaS pricing models",
+ ticket:"$3.5M ≈ ₹29 Cr",ticketN:3,inv:"Y Combinator, Sequoia Surge — 2023"},
+{n:"SuperOps.ai",yr:2020,sec:"SaaS",st:4,city:"Chennai",
+ focus:"Unified IT management SaaS for MSPs; AI-native PSA + RMM platform in one unified product",
+ ticket:"₹22 Cr",ticketN:3,inv:"March Capital, Elevation Capital — 2023"},
+{n:"Astra Security",yr:2019,sec:"SaaS",st:4,city:"Bengaluru",
+ focus:"Cloud application security & VAPT SaaS; automated pentest + compliance dashboard for SME & mid-market",
+ ticket:"₹20 Cr",ticketN:3,inv:"Accel Atoms — seed closed"},
+{n:"Zuddl",yr:2020,sec:"SaaS",st:4,city:"Bengaluru",
+ focus:"Enterprise virtual events & webinar SaaS; pipeline generation & demand-gen analytics for B2B GTM",
+ ticket:"₹20 Cr",ticketN:3,inv:"Alpha Wave, Emergence Capital — seed closed"},
+{n:"Toplyne",yr:2021,sec:"SaaS",st:4,city:"Bengaluru",
+ focus:"Product-led growth (PLG) sales intelligence; CRM enrichment & buyer intent scoring for SaaS GTM",
+ ticket:"₹8–12 Cr",ticketN:2,inv:"Better Capital; Sequoia Surge scout; seed closed 2022"},
+{n:"Recur Club",yr:2021,sec:"SaaS",st:4,city:"Delhi NCR",
+ focus:"Revenue-based financing platform for SaaS & D2C brands; embeds non-dilutive growth capital",
+ ticket:"₹5–8 Cr",ticketN:2,inv:"Better Capital — 2022; expanded product to credit marketplace"},
+
+// B2B SaaS — Pre-Series A seeking
+{n:"Pepper Content",yr:2017,sec:"SaaS",st:5,city:"Mumbai",
+ focus:"AI-driven content operations SaaS; creator marketplace + performance analytics for enterprise brands",
+ ticket:"₹30–50 Cr",ticketN:3,inv:"Lightspeed India, Bessemer; bridge to Pre-Series A in progress"},
+{n:"Exly",yr:2020,sec:"SaaS",st:5,city:"Delhi NCR",
+ focus:"Creator economy monetisation SaaS; cohort management, CRM & analytics for knowledge professionals",
+ ticket:"₹15–25 Cr",ticketN:3,inv:"Stellaris, angels; Pre-A seeking Series A lead at $1.5M ARR"},
+{n:"Tartan HQ",yr:2021,sec:"SaaS",st:5,city:"Bengaluru",
+ focus:"HR & payroll data API infrastructure; unified API connecting 30+ HRMS & payroll systems for fintechs",
+ ticket:"₹12–18 Cr",ticketN:2,inv:"Seed closed; seeking Pre-Series A; 30+ integrations live"},
+{n:"CognoAI",yr:2022,sec:"SaaS",st:5,city:"Bengaluru",
+ focus:"Procurement intelligence & spend analytics AI SaaS for enterprise CFOs; agentic AI workflows",
+ ticket:"₹15–25 Cr",ticketN:3,inv:"Seed closed; seeking Series A lead at $1–2M ARR milestone"},
+
+// B2B SaaS — Pre-Series A funded
+{n:"Vyapar",yr:2016,sec:"SaaS",st:6,city:"Bengaluru",
+ focus:"Accounting, billing & inventory SaaS for 10M+ Indian MSMEs; offline-first, mobile-native design",
+ ticket:"₹45 Cr",ticketN:3,inv:"Bessemer Venture Partners — Pre-Series A; 10M+ registered users"},
+{n:"Leena.ai",yr:2018,sec:"SaaS",st:6,city:"Delhi NCR",
+ focus:"HR service delivery automation; AI employee helpdesk, policy search & ticketing for enterprises",
+ ticket:"$30M total raised",ticketN:4,inv:"Greycroft, Bessemer — raised $30M; originally ₹12 Cr Pre-A"},
+{n:"Multiplier",yr:2020,sec:"SaaS",st:6,city:"Bengaluru",
+ focus:"Global employment & payroll SaaS; hire, pay & manage across 150+ countries via one platform",
+ ticket:"₹50+ Cr",ticketN:4,inv:"Sequoia Surge, Tiger Global — Pre-Series A into Series A"},
+{n:"SpotDraft",yr:2017,sec:"SaaS",st:6,city:"Delhi NCR",
+ focus:"AI contract lifecycle management (CLM) for legal ops; contract drafting, review & analytics for enterprises",
+ ticket:"$30M Series B",ticketN:4,inv:"Lightspeed India — was Pre-A at ₹15 Cr in 2021; now $30M Series B"},
+{n:"Spenmo",yr:2020,sec:"SaaS",st:6,city:"Bengaluru",
+ focus:"B2B payables automation & corporate spend management SaaS; AP automation for mid-market CFOs",
+ ticket:"$34M total",ticketN:4,inv:"Tiger Global, Global Founders Capital — Pre-Series A funded; scaling"}
 ];
 
-const STAGE_LBL = {1:"Pre-seed",2:"Pre-seed funded",3:"Seed seeking",4:"Seed complete",5:"Pre-Series A"};
-const STAGE_CLS = {1:"sp1",2:"sp2",3:"sp3",4:"sp4",5:"sp5"};
+const STAGE_LBL = {3:"Seed seeking",4:"Seed funded",5:"Pre-A seeking",6:"Pre-A funded"};
+const STAGE_FULL = {3:"Seed seeking",4:"Seed funded",5:"Pre-Series A seeking",6:"Pre-Series A funded"};
+const STAGE_CLS = {3:"sp3",4:"sp4",5:"sp5",6:"sp6"};
 const SEC_TAG = {Defence:"st-def",Metals:"st-met",SaaS:"st-sas"};
 const SEC_LBL = {Defence:"Defence",Metals:"Metals",SaaS:"B2B SaaS"};
 
@@ -310,11 +455,8 @@ let filters = {sector:"all", stage:"all-stage", ticket:"all-ticket"};
 
 function setFilter(type, val, el) {
   filters[type] = val;
-  const suffix = type==="stage" ? "-stage" : (type==="ticket" ? "-ticket" : "");
-  // clear active on same group
-  if(type==="sector") document.querySelectorAll('[onclick*="setFilter(\'sector\'"]').forEach(e=>e.classList.remove("active"));
-  else if(type==="stage") document.querySelectorAll('[onclick*="setFilter(\'stage\'"]').forEach(e=>e.classList.remove("active"));
-  else document.querySelectorAll('[onclick*="setFilter(\'ticket\'"]').forEach(e=>e.classList.remove("active"));
+  const attr = `onclick*="setFilter('${type}'"`; 
+  document.querySelectorAll(`button[onclick*="setFilter('${type}'"]`).forEach(e=>e.classList.remove("active"));
   el.classList.add("active");
   render();
 }
@@ -322,7 +464,6 @@ function setFilter(type, val, el) {
 function matchTicket(item, b) {
   if(b==="all-ticket") return true;
   const n = item.ticketN;
-  if(b==="micro") return n===1;
   if(b==="small") return n===2;
   if(b==="mid") return n===3;
   if(b==="large") return n===4;
@@ -337,8 +478,7 @@ function render() {
     if(filters.stage!=="all-stage" && d.st!==parseInt(filters.stage)) return false;
     if(!matchTicket(d, filters.ticket)) return false;
     if(q) {
-      const blob = (d.n+d.focus+d.city+d.inv+d.sec).toLowerCase();
-      if(!blob.includes(q)) return false;
+      if(!(d.n+d.focus+d.city+d.inv+d.sec).toLowerCase().includes(q)) return false;
     }
     return true;
   });
@@ -347,8 +487,27 @@ function render() {
   else if(sort==="ticket") list.sort((a,b)=>a.ticketN-b.ticketN);
   else if(sort==="year") list.sort((a,b)=>b.yr-a.yr);
 
+  // update stats
+  const ss = list.filter(d=>d.st===3).length;
+  const sf = list.filter(d=>d.st===4).length;
+  const ps = list.filter(d=>d.st===5).length;
+  const pf = list.filter(d=>d.st===6).length;
   document.getElementById("stat-showing").textContent = list.length;
+  document.getElementById("stat-seed-s").textContent = ss;
+  document.getElementById("stat-seed-f").textContent = sf;
+  document.getElementById("stat-prea").textContent = ps+pf;
   document.getElementById("result-info").innerHTML = `Showing <b>${list.length}</b> of <b>${DATA.length}</b> startups`;
+  document.getElementById("hdr-count").textContent = list.length + " startups";
+
+  // sidebar stage counts
+  [3,4,5,6].forEach(s=>{
+    const el = document.getElementById("cnt-s"+s);
+    if(el) el.textContent = DATA.filter(d=>{
+      if(filters.sector!=="all" && d.sec!==filters.sector) return false;
+      return d.st===s;
+    }).length;
+  });
+
   const g = document.getElementById("grid");
   if(!list.length) {
     g.innerHTML = `<div class="empty"><p>No startups match your filters.</p><small>Try clearing the search or broadening your selection.</small></div>`;
@@ -357,7 +516,7 @@ function render() {
   g.innerHTML = list.map(d => `
   <div class="card">
     <div class="card-top">
-      <div class="co-info">
+      <div>
         <div class="co-name">${d.n}</div>
         <div class="co-meta">Est. ${d.yr} &nbsp;&middot;&nbsp; ${d.city}</div>
       </div>
@@ -374,7 +533,20 @@ function render() {
   </div>`).join("");
 }
 
-// init
+// init counts
+function initCounts() {
+  document.getElementById("cnt-all").textContent = DATA.length;
+  document.getElementById("cnt-def").textContent = DATA.filter(d=>d.sec==="Defence").length;
+  document.getElementById("cnt-met").textContent = DATA.filter(d=>d.sec==="Metals").length;
+  document.getElementById("cnt-sas").textContent = DATA.filter(d=>d.sec==="SaaS").length;
+  document.getElementById("cnt-allstage").textContent = DATA.length;
+  [3,4,5,6].forEach(s=>{
+    const el = document.getElementById("cnt-s"+s);
+    if(el) el.textContent = DATA.filter(d=>d.st===s).length;
+  });
+}
+
+initCounts();
 render();
 </script>
 </body>
